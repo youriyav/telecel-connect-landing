@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+/* Inter auto-hébergée (CSP : aucun chargement externe), font-display: swap. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-800.css';
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-brand: var(--tc-brand);
+  --color-brand-pressed: var(--tc-brand-pressed);
+  --color-brand-text: var(--tc-brand-text);
+  --color-brand-tint: var(--tc-brand-tint);
+  --color-on-brand: var(--tc-on-brand);
+  --color-ink: var(--tc-ink);
+  --color-surface-dark: var(--tc-surface-dark);
+  --color-on-dark: var(--tc-on-dark);
+  --color-page: var(--tc-bg);
+  --color-surface: var(--tc-surface);
+  --color-line: var(--tc-border);
+  --color-fg: var(--tc-text);
+  --color-fg-2: var(--tc-text-2);
+  --color-info: var(--tc-info);
+  --color-info-tint: var(--tc-info-tint);
+
+  --radius-chip: 12px;
+  --radius-control: 16px;
+  --radius-card: 20px;
+
+  --shadow-1: var(--tc-shadow-1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background: var(--tc-surface);
+    color: var(--tc-text);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tc-focus);
+    outline-offset: 2px;
+  }
+
+  /* Sur fonds sombres ou rouges, l'anneau de focus doit rester visible. */
+  .on-dark :focus-visible,
+  .on-brand :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Conteneur : 1200 px max, marges 32 px (16 px sur mobile). */
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+}

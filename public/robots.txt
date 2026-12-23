@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# À remplacer par le domaine de production.
+Sitemap: https://CONNECT.EXAMPLE/sitemap.xml

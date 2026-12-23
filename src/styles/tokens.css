@@ -1,0 +1,24 @@
+/*
+ * Tokens de la landing (couleurs de la spec docs/landing-spec.md).
+ * Aucune couleur en dur dans les composants : tout passe par ces variables,
+ * branchées dans le bloc @theme de styles.css.
+ */
+:root {
+  --tc-brand: #e32541;
+  --tc-brand-pressed: #c81e37;
+  --tc-brand-text: #a3162c;
+  --tc-brand-tint: #fdecef;
+  --tc-on-brand: #ffffff;
+  --tc-ink: #1a0a0d;
+  --tc-surface-dark: #2a1519;
+  --tc-on-dark: #e3d3d8;
+  --tc-bg: #f6f3f4;
+  --tc-surface: #ffffff;
+  --tc-border: #e8e1e3;
+  --tc-text: #1a0a0d;
+  --tc-text-2: #5e5054;
+  --tc-info: #1f5fbf;
+  --tc-info-tint: #e8f0fc;
+  --tc-focus: #1f5fbf;
+  --tc-shadow-1: 0 1px 2px rgba(26, 10, 13, 0.06), 0 4px 12px rgba(26, 10, 13, 0.04);
+}
